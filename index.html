@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeLearn — Final System Study Hub</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--line:#263750;--text:#e8eef8;--muted:#9aabc2;--blue:#62a6ff;--green:#45d6a0;--yellow:#f4c76b;--red:#ff7d89}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}button,input{font:inherit}.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.sidebar{background:#0e1929;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin:4px 0 22px}.navlabel{color:#70839d;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:20px 10px 8px}.nav button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;color:#bdcbe0;background:transparent;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;margin:3px 0}.nav button:hover,.nav button.active{background:#1b2d46;color:white}.nav button.active{box-shadow:inset 3px 0 var(--green)}.main{padding:30px clamp(18px,4vw,56px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}.h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:5px 0 8px}.muted{color:var(--muted)}.search{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 14px;outline:none}.search:focus{border-color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:15px}.stat{font-size:28px;font-weight:800}.card h3{margin:0 0 6px}.card p{margin:5px 0;color:var(--muted)}.tag{display:inline-block;font-size:11px;color:var(--green);background:#14352f;border:1px solid #205b4b;border-radius:30px;padding:3px 9px;margin:2px}.btn{border:1px solid var(--line);background:#1b2d46;color:var(--text);border-radius:9px;padding:9px 13px;cursor:pointer}.btn.primary{background:#2466aa;border-color:#367dc4}.btn:hover{filter:brightness(1.15)}.btn:disabled{opacity:.45;cursor:not-allowed}.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer}.lesson:hover{border-color:var(--blue);transform:translateY(-1px)}.lesson h3{margin:5px 0}.lesson small{color:var(--muted)}.content{max-width:950px}.content h2{font-size:26px;margin:0 0 10px}.content h3{margin-top:25px}.content p{color:#c3d0e1}.code{background:#07101d;border:1px solid #24364f;border-radius:10px;padding:14px;overflow:auto;color:#b7e5ce;font:13px/1.65 Consolas,monospace;white-space:pre-wrap}.term{color:#8fc4ff;font-weight:700}.callout{border-left:3px solid var(--green);background:#102a2a;padding:12px 15px;border-radius:7px;margin:15px 0}.warn{border-left-color:var(--yellow);background:#302817}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#a9bfdc;background:#142238}td{color:#cbd7e6}.searchresults button{display:block;width:100%;text-align:left;margin:8px 0}.progress{height:9px;background:#263750;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}.question{padding:15px;border:1px solid var(--line);border-radius:11px;margin:12px 0;background:#101b2c}.option{display:block;margin:8px 0;color:#cbd7e6}.option input{margin-right:8px}.hidden{display:none!important}.pill{font-size:11px;color:var(--muted)}.footer{color:#72839a;font-size:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:15px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto}.navlabel{display:none}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid,.lesson-list{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.search{width:100%}.main{padding:20px 14px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">Code<span>Learn</span></div>
+  <div class="sub">FINAL SYSTEM • OFFLINE STUDY HUB</div>
+  <nav class="nav">
+    <div class="navlabel">Workspace</div>
+    <button class="active" data-page="dashboard">⌂ Dashboard</button>
+    <button data-page="lessons">▤ All lessons</button>
+    <button data-page="dictionary">⌕ Search dictionary</button>
+    <div class="navlabel">Practice</div>
+    <button data-page="quiz">✓ Knowledge quiz</button>
+    <button data-page="flashcards">▣ Flashcards</button>
+    <button data-page="progress">◴ My progress</button>
+    <div class="navlabel">Reference</div>
+    <button data-page="files">▧ Project file map</button>
+  </nav>
+  <div class="card" style="margin-top:24px;padding:13px">
+    <div class="pill">YOUR STUDY PROGRESS</div>
+    <div class="stat" id="sidePercent">0%</div>
+    <div class="progress"><div id="sideBar"></div></div>
+    <p class="pill" id="sideCount">0 of 10 modules completed</p>
+  </div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><div class="eyebrow">Learn by understanding your own code</div><div class="h1" id="pageTitle">Welcome to CodeLearn</div><div class="muted" id="pageDesc">A guided reviewer built from the uploaded final_system project.</div></div>
+    <input class="search" id="globalSearch" placeholder="Search: .serialize(), $_POST, prepare() …">
+  </div>
+  <section id="dashboard" class="page">
+    <div class="grid">
+      <div class="card"><div class="pill">LEARNING MODULES</div><div class="stat">10</div><p>From JavaScript basics to CRUD integration.</p></div>
+      <div class="card"><div class="pill">DICTIONARY TERMS</div><div class="stat" id="termCount">0</div><p>Search code, functions, operators and SQL.</p></div>
+      <div class="card"><div class="pill">MODULE COMPLETION</div><div class="stat" id="dashPercent">0%</div><p>Progress is saved in this browser.</p></div>
+    </div>
+    <div class="card">
+      <h2>Start learning</h2>
+      <p>Study a short lesson, inspect the project example, then mark it complete. Use Search Dictionary when you only need the meaning of one term.</p>
+      <button class="btn primary" onclick="showPage('lessons')">Explore lessons →</button>
+    </div>
+    <h2>Learning path</h2><div class="lesson-list" id="dashboardLessons"></div>
+    <div class="callout"><b>Source note:</b> This reviewer is based on the uploaded ZIP's <code>CRUD_Code.php</code>, <code>footer.php</code>, <code>head.php</code>, <code>home1.php</code>, and <code>navbar.php</code>. Explanations distinguish what is actually present in those files from general programming concepts.</div>
+  </section>
+  <section id="lessons" class="page hidden"><div class="lesson-list" id="allLessons"></div></section>
+  <section id="lessonView" class="page hidden"><div class="content" id="lessonContent"></div></section>
+  <section id="dictionary" class="page hidden">
+    <div class="card"><h2>Search dictionary</h2><p>Search a function, keyword, symbol, event, SQL command or project file.</p><input class="search" style="width:100%" id="dictSearch" placeholder="Try: let, .on(), xhr, #c_password, WHERE..."></div>
+    <div id="dictResults" class="searchresults"></div>
+  </section>
+  <section id="quiz" class="page hidden"><div class="card"><h2>Knowledge quiz</h2><p>Choose one answer for each question. Your score and explanations appear after submission.</p><div id="quizQuestions"></div><button class="btn primary" onclick="gradeQuiz()">Check answers</button><div id="quizResult"></div></div></section>
+  <section id="flashcards" class="page hidden"><div class="card" style="max-width:650px;margin:auto;text-align:center"><div class="pill" id="flashCount"></div><h2 id="flashTerm" style="margin:28px 0"></h2><p id="flashDefinition">Click reveal to see the meaning.</p><button class="btn primary" id="revealBtn" onclick="revealCard()">Reveal meaning</button> <button class="btn" onclick="nextCard()">Next card →</button></div></section>
+  <section id="progress" class="page hidden"><div class="card"><h2>Your progress</h2><div class="stat" id="progressPercent">0%</div><div class="progress"><div id="progressBar"></div></div><p id="progressText"></p><div id="progressItems"></div><button class="btn" onclick="resetProgress()">Reset completed lessons</button></div></section>
+  <section id="files" class="page hidden">
+    <div class="card"><h2>Project file map</h2><p>These are the real application files found in the uploaded ZIP. The file name is included beside the concepts it contains.</p>
+    <h3>CRUD_Code.php <span class="tag">PHP + PDO + SQL</span></h3><p>PDO connection to the <code>product_inventory</code> database; POST action router; <code>insert_account</code>, <code>fetch</code>, <code>get</code>, <code>update</code>, and <code>delete</code> actions; prepared statements; password hashing; JSON output.</p>
+    <h3>footer.php <span class="tag">JavaScript + jQuery + AJAX</span></h3><p>Password visibility toggle; confirmation-password checking; <code>loadUsers()</code>; AJAX fetch/get/update/delete/insert handlers; DataTables-related setup and export/print behavior.</p>
+    <h3>navbar.php <span class="tag">HTML forms + Bootstrap</span></h3><p>Login and registration modals; fields such as <code>#password</code>, <code>#c_password</code>, <code>#saveBtn</code>, and <code>#regForm</code>.</p>
+    <h3>home1.php <span class="tag">HTML + PHP includes</span></h3><p>User table, search/filter UI, edit-user modal and <code>#editUserForm</code>; includes <code>footer.php</code>.</p>
+    <h3>head.php <span class="tag">Document setup + theme</span></h3><p>HTML document head, CSS imports, theme initialization, and opening application wrapper.</p>
+    <div class="callout warn"><b>Important source observation:</b> In this ZIP, the PHP <code>delete</code> action targets <code>accounts.id</code>, while the fetch/get/update actions use <code>users.user_id</code>. This is how the uploaded code is written; confirm your database schema before assuming the delete query is consistent.</div>
+    <div class="callout warn"><b>Another source detail:</b> <code>navbar.php</code> contains an ID <code>password</code> in both the login and registration forms. Since IDs should be unique on a page, selectors such as <code>$("#password")</code> may select an unintended field when both modals are present.</div>
+    </div>
+  </section>
+  <div class="footer">CodeLearn is a local study aid. It does not connect to or modify your PHP/MySQL application. Your progress is stored in this browser using localStorage.</div>
+</main>
+</div>
+<script>
+const lessons=[
+{id:"variables",title:"1. JavaScript variables",group:"JavaScript",desc:"Understand let, var, const, identifiers, values and scope.",body:`
+<h2>JavaScript variables: let, var and const</h2><p>A variable is a named place in a program that refers to a value. <code>let</code>, <code>var</code> and <code>const</code> are <b>variable declaration keywords</b>; they are not themselves the variable.</p>
+<div class="code">let fullname = "Jonathan";\nlet name = fullname;\n\nvar action = "fetch";\nconst endpoint = "CRUD_Code.php";</div>
+<table><tr><th>Part</th><th>Meaning</th></tr><tr><td><code>let</code></td><td>Keyword declaring a block-scoped variable that can be reassigned.</td></tr><tr><td><code>name</code></td><td>Identifier: the variable's name.</td></tr><tr><td><code>=</code></td><td>Assignment operator.</td></tr><tr><td><code>fullname</code></td><td>Expression/value being assigned to name.</td></tr></table>
+<h3>Difference</h3><ul><li><b>let:</b> can be reassigned; cannot be redeclared in the same scope; block-scoped.</li><li><b>var:</b> can be reassigned and redeclared; function-scoped rather than block-scoped.</li><li><b>const:</b> cannot be reassigned; must be initialized; block-scoped. If it holds an object or array, the object's contents can still be changed.</li></ul>
+<div class="code">let age = 21;\nage = 22; // allowed\n\nvar status = "new";\nstatus = "active"; // allowed\n\nconst appName = "CodeLearn";\n// appName = "Other"; // TypeError</div>
+<h3>Declaration, initialization and assignment</h3><p><b>Declaration</b> creates the variable binding. <b>Initialization</b> gives it its first value. <b>Reassignment</b> gives it another value later.</p>
+<div class="callout">For modern JavaScript, prefer <code>const</code> by default when you will not reassign; use <code>let</code> when reassignment is needed. Avoid <code>var</code> in new code unless you specifically need its older behavior.</div>
+<h3>Scope</h3><p>Scope means where a variable can be accessed. <code>let</code> and <code>const</code> are block-scoped. <code>var</code> is function-scoped.</p>
+<div class="code">if (true) {\n  let localName = "Ana";\n}\n// localName cannot be accessed here</div>
+<p><b>Project connection:</b> <code>footer.php</code> uses <code>let</code> for <code>input</code>, <code>icon</code>, <code>password</code>, <code>c_password</code>, <code>rows</code>, and <code>count</code>. It uses <code>const</code> for <code>SELECTOR_SIDEBAR_WRAPPER</code> and <code>Default</code>. <code>head.php</code> uses both <code>const</code> and <code>let</code> in theme initialization.</p>`},
+{id:"selectors",title:"2. HTML selectors and symbols",group:"HTML / jQuery",desc:"Learn #ID, .class, $, parentheses, braces and common operators.",body:`
+<h2>HTML selectors and programming symbols</h2><table><tr><th>Syntax</th><th>Called</th><th>Meaning</th></tr><tr><td><code>#password</code></td><td>ID selector</td><td>Selects the element whose id is password.</td></tr><tr><td><code>.password-toggle</code></td><td>Class selector</td><td>Selects elements with that class.</td></tr><tr><td><code>$()</code></td><td>jQuery function</td><td>Creates a jQuery selection or wraps an element.</td></tr><tr><td><code>()</code></td><td>Parentheses</td><td>Pass arguments or call a function.</td></tr><tr><td><code>{}</code></td><td>Braces / code block</td><td>Groups statements or object properties.</td></tr><tr><td><code>[]</code></td><td>Square brackets</td><td>Access array elements or object keys.</td></tr><tr><td><code>===</code></td><td>Strict equality</td><td>Compares value and type.</td></tr><tr><td><code>!==</code></td><td>Strict inequality</td><td>Checks value or type difference.</td></tr><tr><td><code>??</code></td><td>Nullish coalescing</td><td>Uses fallback only if left value is null or undefined.</td></tr></table>
+<h3>What does c mean in #c_password?</h3><p><code>#</code> means ID selector. <code>c_password</code> is the literal HTML id; the letter c is not a JavaScript variable by itself. In this project it labels the confirmation-password input. The matching element is in <code>navbar.php</code>.</p>
+<div class="code">&lt;input type="password" id="c_password" name="c_password"&gt;\n\n$("#c_password").val();</div>
+<p>The selector uses the element's <code>id</code>. The <code>name</code> attribute is a separate HTML attribute, commonly used when submitting or serializing form data.</p>`},
+{id:"events",title:"3. jQuery events",group:"jQuery",desc:"Understand click, keyup, submit, on and event delegation.",body:`
+<h2>jQuery events and event handlers</h2><p>An event is something that happens in the browser, such as a click, key release or form submission. An event handler is the function that runs in response.</p>
+<table><tr><th>Code</th><th>Called</th><th>Purpose</th></tr><tr><td><code>.on("click", fn)</code></td><td>Click event handler</td><td>Runs when clicked.</td></tr><tr><td><code>.on("keyup", fn)</code></td><td>Keyup handler</td><td>Runs when a pressed key is released.</td></tr><tr><td><code>.on("keydown", fn)</code></td><td>Keydown handler</td><td>Runs when a key is pressed down.</td></tr><tr><td><code>.submit(fn)</code></td><td>Submit handler</td><td>Runs when a form is submitted.</td></tr><tr><td><code>.trigger("keyup")</code></td><td>Trigger event</td><td>Programmatically triggers the event.</td></tr></table>
+<h3>.on() vs .click()</h3><div class="code">$(".button").click(function () {\n  // handle click\n});\n\n$(".button").on("click", function () {\n  // handle click\n});</div><p>Both attach a click handler. <code>.on()</code> is more flexible and supports delegated handlers.</p>
+<h3>Event delegation</h3><div class="code">$(document).on("click", ".btn-edit", function () {\n  // runs for a matching button, including one added later\n});</div><p>The document listens for a click that bubbles from an element matching <code>.btn-edit</code>. This is useful for buttons created dynamically after an AJAX response.</p>
+<h3>Project example: password confirmation</h3><div class="code">$("#c_password").on("keyup", function () {\n  let password = $("#password").val();\n  let c_password = $(this).val();\n  // compare the two values\n});\n\n$("#password").on("keyup", function () {\n  $("#c_password").trigger("keyup");\n});</div><p>When the confirmation field changes, the handler compares both fields. When the original password changes, <code>.trigger("keyup")</code> manually runs the confirmation field's keyup handler again.</p>
+<div class="callout warn">In this uploaded project, <code>navbar.php</code> contains more than one element with <code>id="password"</code> (login and registration forms). HTML IDs should be unique. This can make <code>$("#password")</code> ambiguous or target the wrong field.</div>
+<p><b>Source:</b> <code>footer.php</code> and <code>navbar.php</code>.</p>`},
+{id:"values",title:"4. jQuery values and DOM methods",group:"jQuery",desc:"Learn .val(), .attr(), .data(), .html(), .text(), .show() and more.",body:`
+<h2>jQuery values and element methods</h2><table><tr><th>Method</th><th>Called</th><th>Purpose</th></tr><tr><td><code>.val()</code></td><td>Get value</td><td>Reads a form control's value.</td></tr><tr><td><code>.val(x)</code></td><td>Set value</td><td>Sets a form control's value.</td></tr><tr><td><code>.attr()</code></td><td>Attribute method</td><td>Gets or sets an HTML attribute.</td></tr><tr><td><code>.removeAttr()</code></td><td>Remove attribute</td><td>Removes an attribute.</td></tr><tr><td><code>.data()</code></td><td>Data method</td><td>Reads or sets jQuery data associated with an element.</td></tr><tr><td><code>.html()</code></td><td>HTML method</td><td>Gets or sets inner HTML.</td></tr><tr><td><code>.text()</code></td><td>Text method</td><td>Gets or sets text content.</td></tr><tr><td><code>.show()</code> / <code>.hide()</code></td><td>Visibility methods</td><td>Shows or hides elements.</td></tr><tr><td><code>.addClass()</code> / <code>.removeClass()</code></td><td>Class methods</td><td>Adds or removes CSS classes.</td></tr><tr><td><code>.closest()</code></td><td>Closest ancestor</td><td>Finds nearest matching ancestor.</td></tr><tr><td><code>.find()</code></td><td>Descendant search</td><td>Searches within selected elements.</td></tr></table>
+<h3>Examples from footer.php</h3><div class="code">let password = $("#password").val();\nlet c_password = $(this).val();\n\nlet input = $(this).closest(".input-group").find("input");\ninput.attr("type", "text");\n$("#password_error").show();\n$(this).addClass("is-valid").removeClass("is-invalid");</div>
+<p><code>$(this)</code> refers to the element associated with the current event handler. In the password toggle handler, <code>closest()</code> finds its surrounding input group and <code>find()</code> finds the input inside it.</p>`},
+{id:"forms",title:"5. Forms and serialize()",group:"jQuery",desc:"Understand form fields, name attributes, .serialize() and preventDefault().",body:`
+<h2>Forms and serialization</h2><p><code>.serialize()</code> converts successful form controls (typically named inputs, selects and textareas) into a URL-encoded query string.</p><div class="code">let formData = $("#editUserForm").serialize();</div><p>For example, fields named <code>full_name</code> and <code>username</code> may become:</p><div class="code">full_name=Alex+Reyes&username=alex123</div>
+<p>Fields generally need a <code>name</code> attribute to be included. Disabled controls and unchecked checkboxes/radio buttons are not included.</p>
+<h3>preventDefault()</h3><div class="code">$("#regForm").submit(function(e) {\n  e.preventDefault();\n  // send form data using AJAX\n});</div><p><code>preventDefault()</code> stops the browser's default form-submit behavior, allowing JavaScript to handle the request without a normal page navigation.</p>
+<p><b>Project locations:</b> <code>#regForm</code> and <code>#c_password</code> are in <code>navbar.php</code>; <code>#editUserForm</code> is in <code>home1.php</code>; serialization and event logic are in <code>footer.php</code>.</p>`},
+{id:"ajax",title:"6. AJAX and XHR",group:"JavaScript / jQuery",desc:"Understand asynchronous requests, request properties, callbacks and xhr.",body:`
+<h2>AJAX and XHR</h2><p><b>AJAX</b> means Asynchronous JavaScript and XML. It is a technique for exchanging data with a server without reloading the whole page. JSON is commonly used as the response format.</p><p><b>XHR</b> means XMLHttpRequest, a browser API used to make HTTP requests. In a jQuery AJAX error callback, the parameter named <code>xhr</code> refers to the request object.</p>
+<div class="code">$.ajax({\n  url: "CRUD_Code.php",\n  type: "POST",\n  data: { action: "fetch" },\n  dataType: "json",\n  success: function(data) {\n    console.log(data);\n  },\n  error: function(xhr, status, error) {\n    console.error(error);\n    console.log(xhr.responseText);\n  }\n});</div>
+<table><tr><th>Part</th><th>Purpose</th></tr><tr><td><code>$.ajax()</code></td><td>Starts a jQuery AJAX request.</td></tr><tr><td><code>url</code></td><td>Server endpoint receiving the request.</td></tr><tr><td><code>type</code></td><td>HTTP method, such as POST or GET.</td></tr><tr><td><code>data</code></td><td>Data sent to the server.</td></tr><tr><td><code>dataType</code></td><td>Expected response data type; here JSON.</td></tr><tr><td><code>success</code></td><td>Callback for a successful request.</td></tr><tr><td><code>error</code></td><td>Callback for a failed request.</td></tr><tr><td><code>xhr</code></td><td>XMLHttpRequest object in this callback.</td></tr><tr><td><code>xhr.responseText</code></td><td>Raw response body returned by server.</td></tr><tr><td><code>status</code></td><td>Text status describing the request result.</td></tr><tr><td><code>error</code></td><td>Error detail supplied to the callback.</td></tr></table>
+<p><b>Source:</b> <code>footer.php</code> contains the project's AJAX handlers calling <code>CRUD_Code.php</code>.</p>`},
+{id:"php",title:"7. PHP syntax and superglobals",group:"PHP",desc:"Learn $_POST, $_GET, isset, ??, echo, exit, functions and conditionals.",body:`
+<h2>PHP syntax and superglobals</h2><table><tr><th>Code</th><th>Called</th><th>Purpose</th></tr><tr><td><code>$_POST</code></td><td>POST superglobal</td><td>Reads values submitted in the HTTP request body using POST form encoding.</td></tr><tr><td><code>$_GET</code></td><td>GET superglobal</td><td>Reads query-string parameters.</td></tr><tr><td><code>isset()</code></td><td>Language construct</td><td>Checks whether a variable/key exists and is not null.</td></tr><tr><td><code>??</code></td><td>Null coalescing operator</td><td>Uses fallback when left side is missing/null.</td></tr><tr><td><code>echo</code></td><td>Output construct</td><td>Outputs text/data.</td></tr><tr><td><code>exit</code></td><td>Exit language construct</td><td>Stops PHP script execution.</td></tr><tr><td><code>if / else</code></td><td>Conditional statements</td><td>Run code based on conditions.</td></tr><tr><td><code>try / catch</code></td><td>Exception handling</td><td>Runs code and catches thrown exceptions.</td></tr><tr><td><code>-></code></td><td>Object operator</td><td>Accesses object methods/properties.</td></tr><tr><td><code>::</code></td><td>Scope resolution operator</td><td>Accesses class constants/static members.</td></tr></table>
+<h3>Why action="get" uses POST</h3><div class="code">// JavaScript request\n$.ajax({\n  url: "CRUD_Code.php",\n  type: "POST",\n  data: { action: "get", id: id }\n});\n\n// PHP handler\nif ($action == "get") {\n  $id = $_POST['id'] ?? '';\n}</div><p><b>POST</b> is the HTTP request method. <b>"get"</b> is a custom string value chosen by the programmer to identify which operation PHP should perform. It is not the same thing as an HTTP GET request.</p>
+<p>PHP reads <code>action</code> and <code>id</code> from <code>$_POST</code> because the AJAX request method is POST. The <code>get</code> action then retrieves one user's record.</p>
+<div class="callout">Think: POST = how the request is sent. action=get = what operation the application is asking PHP to perform.</div>
+<p><b>Source:</b> <code>CRUD_Code.php</code>.</p>`},
+{id:"pdo",title:"8. PDO and prepared statements",group:"PHP / Database",desc:"Understand PDO, prepare, execute, query, fetch and password hashing.",body:`
+<h2>PDO and database operations</h2><p>PDO means PHP Data Objects. It provides a consistent way for PHP to connect to databases and execute SQL.</p>
+<div class="code">$conn = new PDO(\n  "mysql:host=localhost;dbname=product_inventory;charset=utf8mb4",\n  "root",\n  ""\n);\n$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</div>
+<table><tr><th>Code</th><th>Meaning</th></tr><tr><td><code>new PDO()</code></td><td>Creates a database connection.</td></tr><tr><td><code>setAttribute()</code></td><td>Sets a PDO connection attribute.</td></tr><tr><td><code>PDO::ATTR_ERRMODE</code></td><td>PDO error-reporting mode setting.</td></tr><tr><td><code>PDO::ERRMODE_EXCEPTION</code></td><td>Requests exceptions for database errors.</td></tr><tr><td><code>prepare()</code></td><td>Prepares an SQL statement, allowing parameter placeholders.</td></tr><tr><td><code>execute()</code></td><td>Executes the prepared statement with supplied values.</td></tr><tr><td><code>query()</code></td><td>Executes an SQL statement directly and returns a statement object.</td></tr><tr><td><code>fetch()</code></td><td>Fetches one row.</td></tr><tr><td><code>fetchAll()</code></td><td>Fetches all remaining rows.</td></tr><tr><td><code>PDO::FETCH_ASSOC</code></td><td>Fetch rows as associative arrays keyed by column name.</td></tr></table>
+<h3>Named and positional placeholders</h3><div class="code">// Positional placeholders\n$stmt = $conn->prepare("INSERT INTO users (full_name, username, password) VALUES (?, ?, ?)");\n$stmt->execute([$full_name, $username, $hashedPassword]);\n\n// Named placeholder\n$stmt = $conn->prepare("SELECT * FROM users WHERE user_id = :user_id");\n$stmt->execute(['user_id' => $id]);</div>
+<p>Placeholders help bind data values separately from SQL structure. Do not concatenate untrusted input into SQL strings.</p>
+<h3>Password hashing</h3><div class="code">password_hash($_POST['password'], PASSWORD_DEFAULT)</div><p><code>password_hash()</code> creates a one-way password hash. <code>PASSWORD_DEFAULT</code> selects PHP's current default password-hashing algorithm.</p>
+<p><b>Source:</b> <code>CRUD_Code.php</code>.</p>`},
+{id:"sql",title:"9. SQL commands and CRUD",group:"SQL",desc:"Understand SELECT, INSERT, UPDATE, DELETE, WHERE and parameters.",body:`
+<h2>SQL commands used by CRUD</h2><table><tr><th>SQL</th><th>Called</th><th>Purpose</th></tr><tr><td><code>SELECT</code></td><td>Select statement</td><td>Retrieves data.</td></tr><tr><td><code>INSERT INTO</code></td><td>Insert statement</td><td>Adds a row.</td></tr><tr><td><code>UPDATE</code></td><td>Update statement</td><td>Changes existing rows.</td></tr><tr><td><code>DELETE FROM</code></td><td>Delete statement</td><td>Removes rows.</td></tr><tr><td><code>FROM</code></td><td>From clause</td><td>Specifies the table.</td></tr><tr><td><code>WHERE</code></td><td>Where clause</td><td>Filters rows affected or returned.</td></tr><tr><td><code>ORDER BY</code></td><td>Order clause</td><td>Sorts results.</td></tr><tr><td><code>SET</code></td><td>Set clause</td><td>Assigns new column values in UPDATE.</td></tr><tr><td><code>VALUES</code></td><td>Values clause</td><td>Supplies inserted values.</td></tr><tr><td><code>:user_id</code></td><td>Named parameter</td><td>Placeholder bound when executing statement.</td></tr></table>
+<h3>Examples actually present in CRUD_Code.php</h3><p><b>Fetch all users:</b></p><div class="code">SELECT * FROM users ORDER BY user_id DESC</div><p><b>Insert account:</b></p><div class="code">INSERT INTO users (full_name, username, password)\nVALUES (?, ?, ?)</div><p><b>Get one user:</b></p><div class="code">SELECT user_id, full_name, username, role\nFROM users\nWHERE user_id = :user_id</div><p><b>Update user:</b></p><div class="code">UPDATE users\nSET full_name = :full_name,\n    username = :username,\n    role = :role\nWHERE user_id = :user_id</div><p><b>Delete action as written in uploaded file:</b></p><div class="code">DELETE FROM accounts WHERE id = :id</div>
+<div class="callout warn">The delete SQL above is copied as it appears in your ZIP. It targets <code>accounts.id</code>; the other user operations target <code>users.user_id</code>. Do not assume these are the same table or column.</div>
+<p><b>Source:</b> <code>CRUD_Code.php</code>.</p>`},
+{id:"integration",title:"10. How the CRUD parts work together",group:"Integration",desc:"Follow the browser → AJAX → PHP → SQL → JSON → browser flow.",body:`
+<h2>How your CRUD application works together</h2><p>Your project uses the browser interface, jQuery/AJAX, PHP and PDO to work with MySQL.</p>
+<div class="callout"><b>Typical data flow:</b><br>HTML element → JavaScript event → AJAX POST request → <code>CRUD_Code.php</code> → PDO/SQL → JSON or text response → JavaScript updates the page.</div>
+<h3>Example: loading the users table</h3><ol><li><code>home1.php</code> contains the users table markup.</li><li><code>footer.php</code> defines <code>loadUsers()</code>.</li><li><code>loadUsers()</code> sends AJAX POST data with <code>action: "fetch"</code>.</li><li><code>CRUD_Code.php</code> checks <code>$_POST['action']</code>.</li><li>The <code>fetch</code> branch runs SELECT on <code>users</code>.</li><li>PHP fetches all rows and returns <code>json_encode($data)</code>.</li><li>The AJAX success callback receives the data and builds table rows.</li></ol>
+<h3>Action names in this uploaded project</h3><table><tr><th>Action</th><th>What it does</th><th>PHP file</th></tr><tr><td><code>insert_account</code></td><td>Insert a user and hash password.</td><td>CRUD_Code.php</td></tr><tr><td><code>fetch</code></td><td>Retrieve all users.</td><td>CRUD_Code.php</td></tr><tr><td><code>get</code></td><td>Retrieve one user's editable fields by ID.</td><td>CRUD_Code.php</td></tr><tr><td><code>update</code></td><td>Update name, username and role.</td><td>CRUD_Code.php</td></tr><tr><td><code>delete</code></td><td>Delete using accounts.id in the current source.</td><td>CRUD_Code.php</td></tr></table>
+<p><b>Source files:</b> <code>home1.php</code>, <code>footer.php</code>, <code>navbar.php</code>, and <code>CRUD_Code.php</code>.</p>`}
+];
+const terms=[
+["let","Variable declaration keyword","Declares a block-scoped variable that can be reassigned.","footer.php; head.php"],
+["var","Variable declaration keyword","Declares a variable with function scope (or global scope when declared globally); can be reassigned and redeclared.","General JavaScript; not used in the inspected application code snippets."],
+["const","Constant declaration keyword","Declares a block-scoped binding that cannot be reassigned. Objects/arrays it refers to can still be mutated.","footer.php; head.php"],
+["=","Assignment operator","Assigns a value to a variable or property.","JavaScript and PHP files"],
+["#","ID selector","Selects an HTML element by its id, e.g. #c_password.","footer.php; navbar.php; home1.php"],
+[".","Class selector / object operator (context-dependent)","In CSS/jQuery, . selects a class; in PHP, -> accesses an object method/property.","footer.php; CRUD_Code.php"],
+["$","jQuery function / PHP variable prefix","In jQuery, $ is commonly the jQuery function alias. In PHP, $ begins a variable name.","footer.php; CRUD_Code.php"],
+[".on()","jQuery event binding method","Attaches an event handler such as click or keyup.","footer.php"],
+["click","Mouse event","Occurs when the user clicks an element.","footer.php"],
+["keyup","Keyboard event","Occurs when a key is released while an element is focused.","footer.php"],
+["keydown","Keyboard event","Occurs when a key is pressed down.","General JavaScript concept"],
+[".trigger()","jQuery event trigger method","Programmatically triggers an event on selected element(s).","footer.php"],
+[".val()","jQuery value method","Gets or sets the value of form controls.","footer.php"],
+[".serialize()","jQuery form serialization method","Converts eligible named form controls into a URL-encoded query string.","footer.php"],
+[".attr()","jQuery attribute method","Gets or sets an HTML attribute.","footer.php"],
+[".data()","jQuery data method","Gets or sets data associated with an element, often from data-* attributes.","footer.php"],
+["$(this)","Current event element wrapped in jQuery","Refers to the current element in the event callback.","footer.php"],
+[".closest()","jQuery traversal method","Finds the nearest matching ancestor.","footer.php"],
+[".find()","jQuery traversal method","Finds matching descendants within selected elements.","footer.php"],
+[".show() / .hide()","Visibility methods","Shows or hides selected elements.","footer.php"],
+[".addClass() / .removeClass()","Class manipulation methods","Adds or removes CSS classes.","footer.php"],
+[".preventDefault()","DOM event method","Prevents the browser's default action for an event.","General form handling"],
+["$.ajax()","jQuery AJAX method","Makes an asynchronous HTTP request.","footer.php"],
+["AJAX","Asynchronous JavaScript and XML","Technique for exchanging data with a server without full-page reload; JSON is also commonly used.","footer.php"],
+["XHR","XMLHttpRequest","Browser API object used for HTTP requests; jQuery error callback's xhr parameter refers to this request object.","footer.php"],
+["xhr.responseText","XHR response property","Contains the raw response body as text.","footer.php"],
+["success","AJAX success callback","Runs when the AJAX request succeeds.","footer.php"],
+["error","AJAX error callback","Runs when the AJAX request fails.","footer.php"],
+["dataType","AJAX option","Specifies the expected response data type, such as json.","footer.php"],
+["$_POST","PHP superglobal","Reads request data sent using HTTP POST.","CRUD_Code.php"],
+["$_GET","PHP superglobal","Reads query-string values from HTTP GET requests.","General PHP concept; action handlers in this project read POST."],
+["isset()","PHP language construct","Checks whether a variable or array key exists and is not null.","CRUD_Code.php"],
+["??","Null coalescing operator","Returns the left value unless it is null/undefined (PHP: unset or null); otherwise returns fallback.","CRUD_Code.php"],
+["prepare()","PDO method","Prepares an SQL statement for execution.","CRUD_Code.php"],
+["execute()","PDOStatement method","Executes a prepared SQL statement with bound values.","CRUD_Code.php"],
+["query()","PDO method","Executes an SQL statement directly and returns a statement object.","CRUD_Code.php"],
+["fetch()","PDOStatement method","Fetches one row from the result set.","CRUD_Code.php"],
+["fetchAll()","PDOStatement method","Fetches all remaining rows from the result set.","CRUD_Code.php"],
+["json_encode()","PHP function","Converts PHP data into JSON text.","CRUD_Code.php"],
+["password_hash()","PHP function","Creates a secure one-way password hash.","CRUD_Code.php"],
+["PDO","PHP Data Objects","PHP database access interface used by the project to connect to MySQL.","CRUD_Code.php"],
+["SELECT","SQL statement","Retrieves data from a table.","CRUD_Code.php"],
+["INSERT INTO","SQL statement","Adds a new row to a table.","CRUD_Code.php"],
+["UPDATE","SQL statement","Changes values in existing rows.","CRUD_Code.php"],
+["DELETE FROM","SQL statement","Removes rows from a table.","CRUD_Code.php"],
+["WHERE","SQL clause","Filters which rows are selected, updated or deleted.","CRUD_Code.php"],
+["ORDER BY","SQL clause","Sorts query results.","CRUD_Code.php"],
+[":user_id","Named SQL parameter","Placeholder whose value is supplied when executing a prepared statement.","CRUD_Code.php"],
+["action = get","Custom application action","A string chosen by the developer to select the PHP operation; it is not the HTTP GET method.","footer.php; CRUD_Code.php"],
+["POST","HTTP method","Method used by the AJAX requests in this project's handlers to send action and form data.","footer.php; CRUD_Code.php"],
+["echo","PHP output construct","Outputs response content.","CRUD_Code.php"],
+["exit","PHP language construct","Stops the current script.","CRUD_Code.php"],
+["try / catch","Exception handling","Runs code and handles thrown exceptions.","CRUD_Code.php"],
+["function","Function declaration keyword","Defines reusable code; a callback may be an anonymous function.","footer.php"],
+["if / else","Conditional statements","Selects which code branch runs based on a condition.","CRUD_Code.php; footer.php"],
+[".each() / $.each()","jQuery iteration methods","Iterates over matched elements or array/object items.","footer.php"],
+["data-id","HTML data attribute","Stores custom data on an HTML element; read in jQuery with .data('id').","footer.php; home1.php"]
+];
+const quiz=[
+{q:"Which of these is a variable declaration keyword?",o:["let","fullname","="],a:0,why:"let declares a variable. fullname is an identifier; = is an assignment operator."},
+{q:"What is the name of the variable in let name = fullname?",o:["let","name","fullname"],a:1,why:"name is the identifier (variable name)."},
+{q:"Which keyword prevents reassignment of the variable binding?",o:["var","let","const"],a:2,why:"const prevents assigning a new value to that binding."},
+{q:"What does #c_password select?",o:["A class named c_password","An element with id c_password","A PHP variable"],a:1,why:"# is the ID selector."},
+{q:"What does .val() do?",o:["Gets or sets a form value","Sends an AJAX request","Deletes a row"],a:0,why:".val() reads or sets form-control values."},
+{q:"What does .serialize() produce?",o:["A SQL query","URL-encoded form data","A JSON object automatically"],a:1,why:".serialize() produces a URL-encoded query string."},
+{q:"What does XHR stand for?",o:["XMLHttpRequest","External HTML Response","XML Handler Route"],a:0,why:"XHR is short for XMLHttpRequest."},
+{q:"In the project, what does type: 'POST' specify?",o:["The action name","The HTTP request method","The expected response type"],a:1,why:"POST is the HTTP method. dataType specifies the expected response format."},
+{q:"Why can action='get' still be sent with POST?",o:["Because get always means POST","Because get is a custom action string","Because PHP changes the method"],a:1,why:"The custom action value tells PHP which branch to run; POST tells how the request is sent."},
+{q:"What does PDO prepare() do?",o:["Prepares an SQL statement","Prints the result","Creates an HTML form"],a:0,why:"prepare() prepares a statement, usually with placeholders."},
+{q:"Which SQL command retrieves rows?",o:["UPDATE","SELECT","DELETE"],a:1,why:"SELECT retrieves data."},
+{q:"Which project file contains the PHP action branches?",o:["navbar.php","head.php","CRUD_Code.php"],a:2,why:"CRUD_Code.php contains insert_account, fetch, get, update and delete."}
+];
+let completed=JSON.parse(localStorage.getItem("codelearnCompleted")||"[]"),flashIndex=0,flashRevealed=false;
+function save(){localStorage.setItem("codelearnCompleted",JSON.stringify(completed));updateProgress()}
+function updateProgress(){let p=Math.round(completed.length/lessons.length*100);["sidePercent","dashPercent","progressPercent"].forEach(id=>document.getElementById(id).textContent=p+"%");["sideBar","progressBar"].forEach(id=>document.getElementById(id).style.width=p+"%");document.getElementById("sideCount").textContent=completed.length+" of "+lessons.length+" modules completed";document.getElementById("progressText").textContent=completed.length+" of "+lessons.length+" lessons completed.";document.getElementById("progressItems").innerHTML=lessons.map(l=>`<p>${completed.includes(l.id)?"✅":"○"} ${l.title}</p>`).join("")}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));let names={dashboard:["Welcome to CodeLearn","A guided reviewer built from the uploaded final_system project."],lessons:["All lessons","Choose a module and study at your own pace."],dictionary:["Search dictionary","Find a function, symbol, event, keyword or SQL term."],quiz:["Knowledge quiz","Test what you have learned."],flashcards:["Flashcards","Recall terms and definitions."],progress:["My progress","Track your completed modules."],files:["Project file map","See which original project file contains each concept."],lessonView:["Lesson","Study the topic and inspect the source examples."]};document.getElementById("pageTitle").textContent=names[id][0];document.getElementById("pageDesc").textContent=names[id][1];if(id==="dictionary")renderDictionary(document.getElementById("dictSearch").value);if(id==="progress")updateProgress()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function lessonCard(l){return `<div class="lesson" onclick="openLesson('${l.id}')"><span class="tag">${l.group}</span><h3>${l.title}</h3><small>${l.desc}</small><p>${completed.includes(l.id)?"✓ Completed":"Open lesson →"}</p></div>`}
+function renderLessons(){document.getElementById("allLessons").innerHTML=lessons.map(lessonCard).join("");document.getElementById("dashboardLessons").innerHTML=lessons.slice(0,6).map(lessonCard).join("")}
+function openLesson(id){let l=lessons.find(x=>x.id===id);showPage("lessonView");document.getElementById("lessonContent").innerHTML=`<button class="btn" onclick="showPage('lessons')">← All lessons</button><div style="margin-top:20px"><span class="tag">${l.group}</span><h2>${l.title}</h2><p>${l.desc}</p>${l.body}<div class="card"><h3>Lesson complete?</h3><p>Mark this module complete after you understand the explanation.</p><button class="btn primary" onclick="toggleComplete('${l.id}')">${completed.includes(l.id)?"Mark as not completed":"Mark lesson complete ✓"}</button></div></div>`}
+function toggleComplete(id){completed=completed.includes(id)?completed.filter(x=>x!==id):[...completed,id];save();renderLessons();openLesson(id)}
+function renderDictionary(q=""){let list=terms.filter(t=>t.join(" ").toLowerCase().includes(q.toLowerCase()));document.getElementById("dictResults").innerHTML=list.length?list.map(t=>`<div class="card"><h3>${esc(t[0])} <span class="tag">${esc(t[1])}</span></h3><p>${esc(t[2])}</p><small class="muted">Project source: ${esc(t[3])}</small></div>`).join(""):"<p class='muted'>No matching terms. Try another keyword.</p>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("dictSearch").addEventListener("input",e=>renderDictionary(e.target.value));
+document.getElementById("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){showPage("dictionary");document.getElementById("dictSearch").value=e.target.value;renderDictionary(e.target.value)}});
+function renderQuiz(){document.getElementById("quizQuestions").innerHTML=quiz.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}<div id="why${i}" class="muted hidden"></div></div>`).join("")}
+function gradeQuiz(){let score=0;quiz.forEach((q,i)=>{let selected=document.querySelector(`input[name="q${i}"]:checked`),why=document.getElementById("why"+i);if(selected&&Number(selected.value)===q.a)score++;why.classList.remove("hidden");why.innerHTML=(selected&&Number(selected.value)===q.a?"<b style='color:var(--green)'>Correct.</b> ":"<b style='color:var(--yellow)'>Correct answer: "+q.o[q.a]+".</b> ")+q.why});document.getElementById("quizResult").innerHTML=`<h2>Your score: ${score} / ${quiz.length}</h2>`}
+function revealCard(){flashRevealed=true;document.getElementById("flashDefinition").textContent=terms[flashIndex][2];document.getElementById("revealBtn").textContent="Meaning revealed"}
+function nextCard(){flashIndex=(flashIndex+1)%terms.length;flashRevealed=false;renderFlash()}
+function renderFlash(){document.getElementById("flashCount").textContent=`CARD ${flashIndex+1} OF ${terms.length} • ${terms[flashIndex][1]}`;document.getElementById("flashTerm").textContent=terms[flashIndex][0];document.getElementById("flashDefinition").textContent="Click reveal to see the meaning.";document.getElementById("revealBtn").textContent="Reveal meaning"}
+function resetProgress(){if(confirm("Reset all completed lessons?")){completed=[];save();renderLessons()}}
+document.getElementById("termCount").textContent=terms.length;renderLessons();renderDictionary();renderQuiz();renderFlash();updateProgress();
+</script>
+</body>
+</html>
